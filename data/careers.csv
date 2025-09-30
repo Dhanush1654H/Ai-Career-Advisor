@@ -1,0 +1,11 @@
+career,required_skills,recommended_resources,demand_percentage,average_salary
+Data Analyst,"Python, SQL, Excel","Kaggle (https://www.kaggle.com/learn), SQLBolt (https://sqlbolt.com/), Python for Data Analysis (book)",85,"₹6–8 LPA"
+Web Developer,"HTML, CSS, JavaScript","freeCodeCamp Web Dev (https://www.freecodecamp.org/learn), MDN Web Docs (https://developer.mozilla.org/), The Odin Project (https://www.theodinproject.com/)",90,"₹5–7 LPA"
+AI Engineer,"Python, Machine Learning, Deep Learning","DeepLearning.AI Coursera (https://www.deeplearning.ai/), Kaggle ML (https://www.kaggle.com/learn/machine-learning), TensorFlow Docs (https://www.tensorflow.org/learn)",70,"₹8–12 LPA"
+Cybersecurity Analyst,"Networking, Linux, Security Basics","TryHackMe (https://tryhackme.com/), HackTheBox (https://www.hackthebox.com/), OWASP Top 10 (https://owasp.org/Top10/)",65,"₹7–9 LPA"
+Cloud Engineer,"AWS, Azure, Docker, Kubernetes","AWS Free Tier (https://aws.amazon.com/free), Microsoft Learn (https://learn.microsoft.com/), Kubernetes Docs (https://kubernetes.io/docs/home/)",80,"₹9–12 LPA"
+UI/UX Designer,"Figma, Wireframing, Prototyping","Figma Community (https://www.figma.com/community/), Canva Design School (https://www.canva.com/designschool/), Coursera UX Design",75,"₹4–6 LPA"
+Game Developer,"Unity, C#, Game Design","Unity Learn (https://learn.unity.com/), Brackeys YouTube, Unreal Engine Docs (https://docs.unrealengine.com/)",60,"₹3–6 LPA"
+Blockchain Developer,"Solidity, Ethereum, Smart Contracts","CryptoZombies (https://cryptozombies.io/), Solidity Docs (https://docs.soliditylang.org/), Alchemy University (https://university.alchemy.com/)",55,"₹7–11 LPA"
+DevOps Engineer,"Linux, CI/CD, Jenkins, GitHub Actions","KodeKloud DevOps (https://kodekloud.com/), Docker Docs (https://docs.docker.com/), FreeCodeCamp DevOps Guide",68,"₹8–10 LPA"
+Mobile Developer,"Flutter, Dart, Firebase","Flutter Docs (https://docs.flutter.dev/), Fireship.io Flutter (https://fireship.io/), App Brewery Flutter Course",72,"₹6–9 LPA"

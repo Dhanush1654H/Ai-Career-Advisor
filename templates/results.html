@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Career Recommendation - AI Career Advisor{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Try Different Skills
+        </a>
+    </div>
+    
+    <!-- Results Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-gradient">Your Career Recommendation</h1>
+        <p class="lead text-muted">Based on your skills: 
+            {% for skill in user_skills %}
+                <span class="badge bg-primary me-1">{{ skill }}</span>
+            {% endfor %}
+        </p>
+        <div class="mt-3">
+            <span class="text-success fw-bold">Match Score: {{ "%.0f"|format(match_score * 100) }}%</span>
+        </div>
+    </div>
+
+    <!-- Career Recommendation Card -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 career-card">
+                <div class="card-header bg-gradient-primary text-white text-center py-4">
+                    <h2 class="card-title mb-0">
+                        <i class="fas fa-star me-2"></i>{{ career.career }}
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Required Skills Section -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-tools text-primary me-2"></i>Required Skills
+                        </h5>
+                        <div class="skills-container">
+                            {% for skill in career.required_skills.split(',') %}
+                                <span class="badge bg-light text-dark border skill-badge">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Average Salary -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-money-bill-wave text-warning me-2"></i>💰 Average Salary
+                        </h5>
+                        <div class="alert alert-warning border-0 py-2">
+                            <h6 class="mb-0 fw-bold">{{ career.average_salary }}</h6>
+                        </div>
+                    </div>
+
+                    <!-- Market Demand -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-chart-line text-success me-2"></i>Market Demand
+                        </h5>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar bg-success" role="progressbar" 
+                                 style="width: {{ career.demand_percentage }}%">
+                                {{ career.demand_percentage }}%
+                            </div>
+                        </div>
+                        <small class="text-muted">Current market demand for this career</small>
+                    </div>
+
+                    <!-- Recommended Resources -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-graduation-cap text-info me-2"></i>Recommended Learning Resources
+                        </h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for resource in parsed_resources %}
+                                {% if resource.has_url %}
+                                    <a href="{{ resource.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-external-link-alt me-1"></i>{{ resource.name }}
+                                    </a>
+                                {% else %}
+                                    <span class="btn btn-outline-secondary btn-sm">
+                                        <i class="fas fa-book me-1"></i>{{ resource.name }}
+                                    </span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Demand Chart -->
+    {% if chart_url %}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow border-0">
+                <div class="card-header bg-light">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-chart-bar text-primary me-2"></i>Career Market Analysis
+                    </h4>
+                </div>
+                <div class="card-body text-center">
+                    <img src="{{ url_for('static', filename='demand.png') }}" 
+                         class="img-fluid chart-image" 
+                         alt="Career Demand Chart"
+                         style="max-width: 100%; height: auto;">
+                    <p class="text-muted mt-3">Market demand comparison across different career paths</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Action Buttons -->
+    <div class="text-center mt-5">
+        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg me-3">
+            <i class="fas fa-redo me-2"></i>Analyze Different Skills
+        </a>
+        <button onclick="window.print()" class="btn btn-outline-secondary btn-lg">
+            <i class="fas fa-print me-2"></i>Save Results
+        </button>
+    </div>
+</div>
+{% endblock %}
